@@ -5,6 +5,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english,portuguese]{babel}
 
+\usepackage{tikz}
+\usepackage{float}
      
 \sloppy
 
@@ -90,6 +92,86 @@ Nessa variante, cada cliente possui uma demanda,
 e a soma das demandas dos clientes atendidos por uma mesma rota não pode exceder
 a capacidade máxima do veículo.
 
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        cliente/.style={
+            circle,
+            fill=blue!70,
+            draw=blue!70,
+            minimum size=7pt,
+            inner sep=0pt
+        },
+        deposito/.style={
+            rectangle,
+            fill=red!70,
+            draw=red!70,
+            minimum size=9pt,
+            inner sep=0pt
+        }
+    ]
+
+        % Eixos cartesianos
+        \draw[->, gray] (-4,0) -- (4,0)
+            node[right] {$x$};
+        \draw[->, gray] (0,-3.5) -- (0,4)
+            node[above] {$y$};
+
+        % Rota 1: clientes 1 e 2 (demanda total = 7)
+        \draw[thick, blue]
+            (0,0) -> (-2,1) -> (-1,3) -> (0,0);
+
+        % Rota 2: clientes 3 e 5 (demanda total = 7)
+        \draw[thick, orange]
+            (0,0) -> (2,2) -> (-1,-2) -> (0,0);
+
+        % Rota 3: cliente 4 (demanda total = 6)
+        \draw[thick, purple]
+            (0,0) -> (3,-1) -> (0,0);
+
+        % Clientes
+        \node[cliente] at (-2,1) {};
+        \node[cliente] at (-1,3) {};
+        \node[cliente] at (2,2) {};
+        \node[cliente] at (3,-1) {};
+        \node[cliente] at (-1,-2) {};
+
+        % Identificadores e demandas
+        \node[above left] at (-2,1) {$1\ (q_1=4)$};
+        \node[above] at (-1,3) {$2\ (q_2=3)$};
+        \node[above right] at (2,2) {$3\ (q_3=5)$};
+        \node[right] at (3,-1) {$4\ (q_4=6)$};
+        \node[below] at (-1,-2) {$5\ (q_5=2)$};
+
+        % Depósito
+        \node[deposito] at (0,0) {};
+        \node[below right] at (0,0) {$0$};
+
+    \end{tikzpicture}
+
+    \caption{Representação de uma instância do CVRP.
+    Os vértices representam o depósito (na origem) e os clientes,
+    identificados por suas demandas ($q_n$).
+    As linhas representam as rotas realizadas pelos veículos, que possuem
+    capacidade máxima Q = 10.}
+    \label{fig:cvrp}
+\end{figure}
+
+Os vértices do problema são representados por coordenadas
+bidimensionais $(x_i, y_i)$. A distância entre dois vértices
+$i$ e $j$ é calculada por meio da distância euclidiana,
+definida como:
+
+\[
+d_{ij} =
+\sqrt{(x_i - x_j)^2 + (y_i - y_j)^2}
+\]
+
+Essa métrica é utilizada para determinar o custo de deslocamento
+entre os clientes e o depósito, compondo a distância total
+percorrida pelas rotas.
+
+\section{Solução apresentada}
 \section{General Information}
 
 All full papers and posters (short papers) submitted to some SBC conference,
