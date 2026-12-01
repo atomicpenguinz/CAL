@@ -172,6 +172,40 @@ entre os clientes e o depósito, compondo a distância total
 percorrida pelas rotas.
 
 \section{Solução apresentada}
+Para a resolução do problema, foi feita uma implementação da meta-heurística
+Busca Tabu, utilizando a linguagem de programação Haskell.
+Essa abordagem consiste em partir de uma solução inicial válida e realizar
+modificações iterativas nas rotas,
+buscando reduzir a distância total percorrida pelos veículos.
+
+A solução é representada por uma lista de rotas,
+em que cada rota corresponde à sequência de clientes atendidos por um veículo.
+O depósito não é armazenado nessa sequência,
+mas é considerado no cálculo da distância de cada rota,
+tanto no início quanto no retorno.
+
+\subsection{Descoberta da Solução Inicial}
+A solução inicial é encontrada a partir de uma estratégia gulosa.
+Os clientes são percorridos em ordem e adicionados à rota atual
+enquanto a capacidade máxima do veículo não é excedida.
+Quando a inclusão do cliente faria o limite ser ultrapassado,
+uma nova rota é criada.
+
+\subsection{Estruturas de Vizinhança}
+Na busca tabu, precisamos encontrar soluções vizinhas à atual a cada
+iteração.
+
+Existem múltiplos algoritmos (chamados de movimentos) que
+permitem encontrar soluções candidatas próximas.
+Existem dois tipos básicos de movimento: intra-rotas, que modificam as rotas
+internamente (mudando a ordem de visitas),
+e as inter-rotas, que modificam a distribuição de clientes entre os veículos.
+
+Programas empresariais de amplo uso tendem a usar dezenas desses movimentos para
+encontrar as melhores soluções possíveis, mas neste trabalho usamos apenas dois, um
+para cada tipo: intra-route relocate e inter-route shift.
+
+\subsubsection{Intra-route Relocate}
 \section{General Information}
 
 All full papers and posters (short papers) submitted to some SBC conference,
