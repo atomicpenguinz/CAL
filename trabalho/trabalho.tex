@@ -9,6 +9,8 @@
 \usepackage{float}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18} 
 \sloppy
 
 \title{Uso da meta-heurística Busca Tabu para a resolução do Problema de Roteamento de
@@ -250,113 +252,301 @@ O processo é encerrado quando o número máximo de iterações é atingido
 ou quando não existem vizinhos válidos.
 Ao final, é retornada a melhor solução global encontrada durante a busca.
 
-\section{General Information}
+\section{Testes Realizados e Resultados}
+Para os testes, foram usadas instâncias amostrais do PRVC disponibilizados na
+TSPLIB, uma biblioteca padrão de instâncias de teste para problemas relacionados
+a otimização combinatória.
+Cada instância possui uma melhor solução conhecida,
+disponibilizando a quantidade de veículos e o custo total encontrado,
+que aqui serão usados como valores de referência.
 
-All full papers and posters (short papers) submitted to some SBC conference,
-including any supporting documents, should be written in English or in
-Portuguese. The format paper should be A4 with single column, 3.5 cm for upper
-margin, 2.5 cm for bottom margin and 3.0 cm for lateral margins, without
-headers or footers. The main font must be Times, 12 point nominal size, with 6
-points of space before each paragraph. Page numbers must be suppressed.
+Os arquivos disponiblizados são do formato \texttt{.vrp}.
+Para o cálculo dos custos, o cálculo da distância euclidiana foi arredondado
+para o inteiro mais pŕoximo, conforme a convenção adotada pelas instâncias de teste.
 
-Full papers must respect the page limits defined by the conference.
-Conferences that publish just abstracts ask for \textbf{one}-page texts.
+A Tabela \ref{tab:resultados} apresenta a quantidade de veículos
+indicada na referência, a quantidade de rotas não vazias da solução
+encontrada, o custo obtido e o desvio percentual em relação ao valor
+de referência. Para instâncias que apresentam um intervalo de valores,
+foi utilizado o limite superior para calcular o desvio.
 
-\section{First Page} \label{sec:firstpage}
-
-The first page must display the paper title, the name and address of the
-authors, the abstract in English and ``resumo'' in Portuguese (``resumos'' are
-required only for papers written in Portuguese). The title must be centered
-over the whole page, in 16 point boldface font and with 12 points of space
-before itself. Author names must be centered in 12 point font, bold, all of
-them disposed in the same line, separated by commas and with 12 points of
-space after the title. Addresses must be centered in 12 point font, also with
-12 points of space after the authors' names. E-mail addresses should be
-written using font Courier New, 10 point nominal size, with 6 points of space
-before and 6 points of space after.
-
-The abstract and ``resumo'' (if is the case) must be in 12 point Times font,
-indented 0.8cm on both sides. The word \textbf{Abstract} and \textbf{Resumo},
-should be written in boldface and must precede the text.
-
-\section{CD-ROMs and Printed Proceedings}
-
-In some conferences, the papers are published on CD-ROM while only the
-abstract is published in the printed Proceedings. In this case, authors are
-invited to prepare two final versions of the paper. One, complete, to be
-published on the CD and the other, containing only the first page, with
-abstract and ``resumo'' (for papers in Portuguese).
-
-\section{Sections and Paragraphs}
-
-Section titles must be in boldface, 13pt, flush left. There should be an extra
-12 pt of space before each title. Section numbering is optional. The first
-paragraph of each section should not be indented, while the first lines of
-subsequent paragraphs should be indented by 1.27 cm.
-
-\subsection{Subsections}
-
-The subsection titles must be in boldface, 12pt, flush left.
-
-\section{Figures and Captions}\label{sec:figs}
+\begin{table}[ht]
+\centering
+\caption{Resultados obtidos nas instâncias de teste}
+\label{tab:resultados}
+\small
+\begin{tabular}{lrrrrr}
+\hline
+Instância & Veículos ref. & Usados &
+Custo & Ref. & Desvio (\%) \\
+\hline
+eil22   & 4  & 5  & 408   & 375  & 8,8  \\
+eil23   & 3  & 3  & 644   & 569  & 13,2 \\
+eil30   & 3  & 3  & 549   & 534  & 2,8  \\
+eil33   & 4  & 4  & 883   & 835  & 5,7  \\
+eil51   & 5  & 6  & 644   & 521  & 23,6 \\
+eilA76  & 10 & 11 & 917   & 832  & 10,2 \\
+eilB76  & 15 & 15 & 1234  & 1031 & 19,7 \\
+eilC76  & 8  & 8  & 978   & 735  & 33,1 \\
+eilD76  & 7  & 7  & 859   & 683  & 25,8 \\
+eilA101 & 8  & 8  & 1037  & 817  & 26,9 \\
+eilB101 & 14 & 14 & 1319  & 1077 & 22,5 \\
+gil262  & 25 & 26 & 13659 & --   & --   \\
+\hline
+\end{tabular}
+\end{table}
 
 
-Figure and table captions should be centered if less than one line
-(Figure~\ref{fig:exampleFig1}), otherwise justified and indented by 0.8cm on
-both margins, as shown in Figure~\ref{fig:exampleFig2}. The caption font must
-be Helvetica, 10 point, boldface, with 6 points of space before and after each
-caption.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=7pt,
+    width=\textwidth,
+    height=8cm,
+    ylabel={Número de veículos},
+    xlabel={Instância},
+    symbolic x coords={
+        eil22,eil23,eil30,eil33,eil51,
+        eilA76,eilB76,eilC76,eilD76,eilA101,eilB101,gil262
+    },
+    xtick=data,
+    x tick label style={rotate=45,anchor=east},
+    enlarge x limits=0.08,
+    ymin=0,
+    ymax=30,
+    legend style={
+        at={(0.5,1.02)},
+        anchor=south,
+        legend columns=2
+    },
+    ymajorgrids=true,
+    nodes near coords,
+    nodes near coords style={font=\scriptsize},
+]
+\addplot coordinates {
+    (eil22,5)
+    (eil23,3)
+    (eil30,3)
+    (eil33,4)
+    (eil51,6)
+    (eilA76,11)
+    (eilB76,15)
+    (eilC76,8)
+    (eilD76,7)
+    (eilA101,8)
+    (eilB101,14)
+    (gil262,26)
+};
 
-% \begin{figure}[ht]
-% \centering
-% % \includegraphics[width=.5\textwidth]{fig1.jpg}
-% \caption{A typical figure}
-% \label{fig:exampleFig1}
-% \end{figure}
+\addplot coordinates {
+    (eil22,4)
+    (eil23,3)
+    (eil30,3)
+    (eil33,4)
+    (eil51,5)
+    (eilA76,10)
+    (eilB76,15)
+    (eilC76,8)
+    (eilD76,7)
+    (eilA101,8)
+    (eilB101,14)
+    (gil262,25)
+};
 
-% \begin{figure}[ht]
-% \centering
-% \includegraphics[width=.3\textwidth]{fig2.jpg}
-% \caption{This figure is an example of a figure caption taking more than one
-%   line and justified considering margins mentioned in Section~\ref{sec:figs}.}
-\label{fig:exampleFig2}
-% \end{figure}
+\legend{Veículos usados,Veículos de referência}
+\end{axis}
+\end{tikzpicture}
+\caption{Comparação entre a quantidade de veículos utilizada e a indicada nas instâncias}
+\label{fig:veiculos}
+\end{figure}
 
-In tables, try to avoid the use of colored or shaded backgrounds, and avoid
-thick, doubled, or unnecessary framing lines. When reporting empirical data,
-do not use more decimal digits than warranted by their precision and
-reproducibility. Table caption must be placed before the table (see Table 1)
-and the font used must also be Helvetica, 10 point, boldface, with 6 points of
-space before and after each caption.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=7pt,
+    width=\textwidth,
+    height=8cm,
+    ylabel={Custo total},
+    xlabel={Instância},
+    symbolic x coords={
+        eil22,eil23,eil30,eil33,eil51,
+        eilA76,eilB76,eilC76,eilD76,eilA101,eilB101
+    },
+    xtick=data,
+    x tick label style={rotate=45,anchor=east},
+    enlarge x limits=0.08,
+    ymin=0,
+    legend style={
+        at={(0.5,1.02)},
+        anchor=south,
+        legend columns=2
+    },
+    ymajorgrids=true,
+]
+\addplot coordinates {
+    (eil22,408)
+    (eil23,644)
+    (eil30,549)
+    (eil33,883)
+    (eil51,644)
+    (eilA76,917)
+    (eilB76,1234)
+    (eilC76,978)
+    (eilD76,859)
+    (eilA101,1037)
+    (eilB101,1319)
+};
 
-% \begin{table}[ht]
-% \centering
-% \caption{Variables to be considered on the evaluation of interaction
-%   techniques}
-% \label{tab:exTable1}
-% \includegraphics[width=.7\textwidth]{table.jpg}
-% \end{table}
+\addplot coordinates {
+    (eil22,375)
+    (eil23,569)
+    (eil30,534)
+    (eil33,835)
+    (eil51,521)
+    (eilA76,832)
+    (eilB76,1031)
+    (eilC76,735)
+    (eilD76,683)
+    (eilA101,817)
+    (eilB101,1077)
+};
 
-\section{Images}
+\legend{Custo obtido,Valor de referência}
+\end{axis}
+\end{tikzpicture}
+\caption{Comparação entre os custos obtidos e os valores de referência}
+\label{fig:custos}
+\end{figure}
 
-All images and illustrations should be in black-and-white, or gray tones,
-excepting for the papers that will be electronically available (on CD-ROMs,
-internet, etc.). The image resolution on paper should be about 600 dpi for
-black-and-white images, and 150-300 dpi for grayscale images.  Do not include
-images with excessive resolution, as they may take hours to print, without any
-visible difference in the result. 
 
-\section{References}
+Os resultados mostram que a implementação encontrou soluções para
+todas as instâncias testadas.
+Em algumas delas, a
+quantidade de veículos utilizados foi superior à indicada na
+referência.
+Contudo, esse aumento é relativamente pequeno, considerando que em todos
+os casos ele corresponde a apenas um veículo adicional.
 
-% Bibliographic references must be unambiguous and uniform.  We recommend giving
-% the author names references in brackets, e.g. \cite{knuth:84},
-% \cite{boulic:91}, and \cite{smith:99}.
+Em relação aos custos, as soluções obtidas apresentaram desvios
+variáveis em relação aos valores de referência.
+A instância \texttt{eil30} obeteve o menor desvio percentual,
+enquanto a instância \texttt{eilC76} apresentou o maior.
 
-The references must be listed using 12 point font size, with 6 points of space
-before each reference. The first line of each reference should not be
-indented, while the subsequent should be indented by 0.5 cm.
+A instância mais complexa da biblioteca é a \texttt{gil262}, mas
+ela não possui valor de referência, e portanto não podemos compará-lo
+com o resultado obtido.
 
-\bibliographystyle{sbc}
-\bibliography{sbc-template}
+% \section{General Information}
+
+% All full papers and posters (short papers) submitted to some SBC conference,
+% including any supporting documents, should be written in English or in
+% Portuguese. The format paper should be A4 with single column, 3.5 cm for upper
+% margin, 2.5 cm for bottom margin and 3.0 cm for lateral margins, without
+% headers or footers. The main font must be Times, 12 point nominal size, with 6
+% points of space before each paragraph. Page numbers must be suppressed.
+
+% Full papers must respect the page limits defined by the conference.
+% Conferences that publish just abstracts ask for \textbf{one}-page texts.
+
+% \section{First Page} \label{sec:firstpage}
+
+% The first page must display the paper title, the name and address of the
+% authors, the abstract in English and ``resumo'' in Portuguese (``resumos'' are
+% required only for papers written in Portuguese). The title must be centered
+% over the whole page, in 16 point boldface font and with 12 points of space
+% before itself. Author names must be centered in 12 point font, bold, all of
+% them disposed in the same line, separated by commas and with 12 points of
+% space after the title. Addresses must be centered in 12 point font, also with
+% 12 points of space after the authors' names. E-mail addresses should be
+% written using font Courier New, 10 point nominal size, with 6 points of space
+% before and 6 points of space after.
+
+% The abstract and ``resumo'' (if is the case) must be in 12 point Times font,
+% indented 0.8cm on both sides. The word \textbf{Abstract} and \textbf{Resumo},
+% should be written in boldface and must precede the text.
+
+% \section{CD-ROMs and Printed Proceedings}
+
+% In some conferences, the papers are published on CD-ROM while only the
+% abstract is published in the printed Proceedings. In this case, authors are
+% invited to prepare two final versions of the paper. One, complete, to be
+% published on the CD and the other, containing only the first page, with
+% abstract and ``resumo'' (for papers in Portuguese).
+
+% \section{Sections and Paragraphs}
+
+% Section titles must be in boldface, 13pt, flush left. There should be an extra
+% 12 pt of space before each title. Section numbering is optional. The first
+% paragraph of each section should not be indented, while the first lines of
+% subsequent paragraphs should be indented by 1.27 cm.
+
+% \subsection{Subsections}
+
+% The subsection titles must be in boldface, 12pt, flush left.
+
+% \section{Figures and Captions}\label{sec:figs}
+
+
+% Figure and table captions should be centered if less than one line
+% (Figure~\ref{fig:exampleFig1}), otherwise justified and indented by 0.8cm on
+% both margins, as shown in Figure~\ref{fig:exampleFig2}. The caption font must
+% be Helvetica, 10 point, boldface, with 6 points of space before and after each
+% caption.
+
+% % \begin{figure}[ht]
+% % \centering
+% % % \includegraphics[width=.5\textwidth]{fig1.jpg}
+% % \caption{A typical figure}
+% % \label{fig:exampleFig1}
+% % \end{figure}
+
+% % \begin{figure}[ht]
+% % \centering
+% % \includegraphics[width=.3\textwidth]{fig2.jpg}
+% % \caption{This figure is an example of a figure caption taking more than one
+% %   line and justified considering margins mentioned in Section~\ref{sec:figs}.}
+% \label{fig:exampleFig2}
+% % \end{figure}
+
+% In tables, try to avoid the use of colored or shaded backgrounds, and avoid
+% thick, doubled, or unnecessary framing lines. When reporting empirical data,
+% do not use more decimal digits than warranted by their precision and
+% reproducibility. Table caption must be placed before the table (see Table 1)
+% and the font used must also be Helvetica, 10 point, boldface, with 6 points of
+% space before and after each caption.
+
+% % \begin{table}[ht]
+% % \centering
+% % \caption{Variables to be considered on the evaluation of interaction
+% %   techniques}
+% % \label{tab:exTable1}
+% % \includegraphics[width=.7\textwidth]{table.jpg}
+% % \end{table}
+
+% \section{Images}
+
+% All images and illustrations should be in black-and-white, or gray tones,
+% excepting for the papers that will be electronically available (on CD-ROMs,
+% internet, etc.). The image resolution on paper should be about 600 dpi for
+% black-and-white images, and 150-300 dpi for grayscale images.  Do not include
+% images with excessive resolution, as they may take hours to print, without any
+% visible difference in the result. 
+
+% \section{References}
+
+% % Bibliographic references must be unambiguous and uniform.  We recommend giving
+% % the author names references in brackets, e.g. \cite{knuth:84},
+% % \cite{boulic:91}, and \cite{smith:99}.
+
+% The references must be listed using 12 point font size, with 6 points of space
+% before each reference. The first line of each reference should not be
+% indented, while the subsequent should be indented by 0.5 cm.
+
+% \bibliographystyle{sbc}
+% \bibliography{sbc-template}
 
 \end{document}
