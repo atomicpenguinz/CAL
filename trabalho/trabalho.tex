@@ -7,7 +7,8 @@
 
 \usepackage{tikz}
 \usepackage{float}
-     
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \sloppy
 
 \title{Uso da meta-heurística Busca Tabu para a resolução do Problema de Roteamento de
@@ -219,6 +220,35 @@ esse movimento modifica a distribuição dos clientes entre os veículos.
 Ele permite melhorar o aproveitamento da capacidade dos veículos,
 mas também faz com que seja necessário verificar a capacidade do veículo da rota
 em que o cliente foi inserido.
+
+\subsection{Busca Tabu}
+A busca tabu inicia a partir da primeira solução construída e,
+a cada iteração,
+gera os vizinhos da solução atual.
+Entre os vizinhos válidos, é escolhido aquele com a menor distância total
+(não importando se essa solução é melhor ou pior do que a atual).
+
+Para evitar que a busca retorne imediatamente a soluções anteriores,
+é utilizada uma lista tabu,
+que armazena temporariamente os movimentos inversos aos realizados.
+Cada movimento possui um período de permanência na lista,
+após o qual deixa de ser considerado tabu.
+
+Durante a execução,
+são mantidas a solução atual e a melhor solução global.
+A atual é atualizada a cada iteração, enquanto que a global só é atualizada
+quando se encontra uma solução melhor do que ela.
+
+Há também o critério de aspiração, que faz com que um movimento seja aceito
+mesmo estando na lista tabu, quando a solução gerada por ele é superior à melhor
+solução global.
+
+Após certa quantidade de iterações, um movimento tabu sai da lista.
+Na nossa implementação, essa quantidade é 5.
+
+O processo é encerrado quando o número máximo de iterações é atingido
+ou quando não existem vizinhos válidos.
+Ao final, é retornada a melhor solução global encontrada durante a busca.
 
 \section{General Information}
 
