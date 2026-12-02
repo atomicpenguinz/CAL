@@ -304,11 +304,11 @@ Em algumas delas, a
 quantidade de veículos utilizados foi superior à indicada na
 referência.
 Contudo, esse aumento é relativamente pequeno, considerando que em todos
-os casos ele corresponde a apenas um veículo adicional.
+os casos onde isso ocorre ele corresponde a apenas um veículo adicional.
 
 Em relação aos custos, as soluções obtidas apresentaram desvios
 variáveis em relação aos valores de referência.
-A instância \texttt{eil30} obeteve o menor desvio percentual,
+A instância \texttt{eil30} obteve o menor desvio percentual,
 enquanto a instância \texttt{eilC76} apresentou o maior.
 
 A instância mais complexa da biblioteca é a \texttt{gil262}, mas
@@ -458,5 +458,23 @@ que permitiria uma exploração mais profunda do espaço de soluções,
 e o tempo tabu, que controla o tempo que os movimentos permanecem proibidos.
 
 \section{Conclusão}
+Este trabalho apresentou o desenvolvimento de uma implementação
+da Busca Tabu para o Problema de Roteamento de Veículos Capacitados (PRVC),
+utilizando a linguagem Haskell. A solução
+implementada utiliza uma solução inicial gulosa e estruturas
+de vizinhança intra-rota e inter-rota para explorar o espaço
+de soluções.
 
+Os testes realizados demonstraram que a implementação foi capaz
+de encontrar boas soluções para a maioria das instâncias,
+mas com
+os custos obtidos sendo variavelmente superiores aos valores ótimos,
+evidenciando limitações na qualidade das soluções
+encontradas.
+
+Por fim, como possibilidades de otimizar iterações futuras do software,
+foram sugeridas a implementação de mais estruturas de vizinhança, o aumento
+de iterações e a investigação de diferentes valores para o tempo tabu.
+Essas mudanças poderiam aumentar o espaço de soluções explorado e ajudar
+a encontrar rotas de menor custo.
 \end{document}
