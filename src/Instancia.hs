@@ -7,13 +7,14 @@ import Data.Ord
 type Cliente = Int
 type Rota = [Cliente]
 type Solucao = [Rota]
+type Ponto = (Double,Double)
 
 type MatrizDouble = Array (Int, Int) Double
 
 data Instancia = Instancia {
   capacidadeMaxima :: Int,
   demandas :: [Int],
-  pontos :: [(Double, Double)],
+  pontos :: [Ponto],
   matrizDistancias :: MatrizDouble
 }
 
@@ -27,11 +28,11 @@ exemplo =
     matrizDistancias = constroiMatriz ps
 }
 
-distancia :: [(Double, Double)] -> Int -> Int -> Double
+distancia :: [Ponto] -> Int -> Int -> Double
 distancia pontos i j =
     let (x1,y1) = pontos !! i
         (x2,y2) = pontos !! j
-    in sqrt ((x2 - x1)^2 + (y2 - y1)^2)
+    in fromIntegral (round (sqrt ((x2 - x1)^2 + (y2 - y1)^2)))
 
 carga :: Instancia -> Rota -> Int
 carga inst rota =
@@ -44,7 +45,7 @@ distanciaRota inst rota =
     in sum [ matrizDistancias inst ! (a, b)
            | (a, b) <- zip caminho (drop 1 caminho) ]
 
-constroiMatriz :: [(Double, Double)] -> MatrizDouble
+constroiMatriz :: [Ponto] -> MatrizDouble
 constroiMatriz pontos =
     listArray ((0,0), (n-1,n-1))
     [ distancia pontos i j
