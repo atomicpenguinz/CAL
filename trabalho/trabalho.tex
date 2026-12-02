@@ -206,6 +206,20 @@ encontrar as melhores soluções possíveis, mas neste trabalho usamos apenas do
 para cada tipo: intra-route relocate e inter-route shift.
 
 \subsubsection{Intra-route Relocate}
+O movimento intra-route relocate consiste em remover um cliente de uma posição de
+uma rota e inseri-lo em outra posição da mesma rota.
+Dessa forma, a quantidade de clientes atendidos pelo veículo não muda, mas sim
+apenas a ordem da rota.
+
+\subsubsection{Inter-route Shift}
+O movimento inter-route shift consiste em remover um cliente de uma rota e inseri-lo
+em outra rota.
+Diferentemente do anterior,
+esse movimento modifica a distribuição dos clientes entre os veículos.
+Ele permite melhorar o aproveitamento da capacidade dos veículos,
+mas também faz com que seja necessário verificar a capacidade do veículo da rota
+em que o cliente foi inserido.
+
 \section{General Information}
 
 All full papers and posters (short papers) submitted to some SBC conference,
