@@ -51,7 +51,7 @@ como número limitado de veículos, janelas de tempo e uma necessidade de reabas
 os veículos em um certo ponto após determinada distância percorrida.
 
 Para esse trabalho, foi escolhida a restrição de capacidade máxima dos veículos,
-configurando a variante PVRC (problema de roteamento de veículos capacitados).
+configurando a variante CVRP (Problema de Roteamento de Veículos Capacitados).
 Nessa variante, cada cliente possui uma demanda,
 e a soma das demandas dos clientes atendidos por uma mesma rota não pode exceder
 a capacidade máxima do veículo.
@@ -214,7 +214,7 @@ ou quando não existem vizinhos válidos.
 Ao final, é retornada a melhor solução global encontrada durante a busca.
 
 \section{Testes Realizados e Resultados}
-Para os testes, foram usadas instâncias amostrais do PRVC disponibilizados na
+Para os testes, foram usadas instâncias amostrais do CVRP disponibilizados na
 TSPLIB, uma biblioteca padrão de instâncias de teste para problemas relacionados
 a otimização combinatória.
 Cada instância possui uma melhor solução conhecida,
@@ -226,7 +226,7 @@ Para o cálculo dos custos, o cálculo da distância euclidiana foi arredondado
 para o inteiro mais pŕoximo, conforme a convenção adotada pelas instâncias de teste.
 
 A Tabela \ref{tab:resultados} apresenta a quantidade de veículos
-indicada na referência, a quantidade de rotas não vazias da solução
+indicada na referência, a quantidade de rotas da solução
 encontrada, o custo obtido e o desvio percentual em relação ao valor
 de referência. Para instâncias que apresentam um intervalo de valores,
 foi utilizado o limite superior para calcular o desvio.
@@ -409,7 +409,7 @@ nas instâncias mais complexas do problema.
 
 O principal ponto de melhoria seria a implementação de mais estruturas de vizinhança,
 como os movimentos 2-opt e Inter-route Swap. Como dito anteriormente, aplicações
-empresariais de PRVC costuman usar dezenas de estruturas diferentes.
+empresariais de CVRP costuman usar dezenas de estruturas diferentes.
 Esses movimentos permitiriam explorar diferentes combinações, ampliando o conjunto
 de alternativas disponíveis durante a busca e potencialmente conduzindo a soluções
 melhores.
@@ -420,7 +420,7 @@ e o tempo tabu, que controla o tempo que os movimentos permanecem proibidos.
 
 \section{Conclusão}
 Este trabalho apresentou o desenvolvimento de uma implementação
-da Busca Tabu para o Problema de Roteamento de Veículos Capacitados (PRVC),
+da Busca Tabu para o Problema de Roteamento de Veículos Capacitados (CVRP),
 utilizando a linguagem Haskell. A solução
 implementada utiliza uma solução inicial gulosa e estruturas
 de vizinhança intra-rota e inter-rota para explorar o espaço
