@@ -4,8 +4,7 @@ module Tabu where
 import Instancia
 import Vizinhos
 
-type MovimentoTabu = Movimento
-type ListaTabu = [(MovimentoTabu, Int)] -- int é a iteração onde o tabu acaba
+type ListaTabu = [(Movimento, Int)] -- int é a iteração onde o tabu acaba
 
 
 ehTabu :: Movimento -> Int -> ListaTabu -> Bool
